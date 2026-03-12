@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>Piranha Server Admin</display-name>
+
+    <filter>
+        <filter-name>LoginFilter</filter-name>
+        <filter-class>cloud.piranha.webapp.serveradmin.LoginFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>LoginFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>cloud.piranha.webapp.serveradmin.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>DashboardServlet</servlet-name>
+        <servlet-class>cloud.piranha.webapp.serveradmin.DashboardServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DashboardServlet</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AppLifecycleServlet</servlet-name>
+        <servlet-class>cloud.piranha.webapp.serveradmin.AppLifecycleServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AppLifecycleServlet</servlet-name>
+        <url-pattern>/apps/start</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>AppLifecycleServlet</servlet-name>
+        <url-pattern>/apps/stop</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>MemoryServlet</servlet-name>
+        <servlet-class>cloud.piranha.webapp.serveradmin.MemoryServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>MemoryServlet</servlet-name>
+        <url-pattern>/memory</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>DeployServlet</servlet-name>
+        <servlet-class>cloud.piranha.webapp.serveradmin.DeployServlet</servlet-class>
+        <multipart-config>
+            <max-file-size>104857600</max-file-size>
+            <max-request-size>104857600</max-request-size>
+        </multipart-config>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DeployServlet</servlet-name>
+        <url-pattern>/deploy</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>UndeployServlet</servlet-name>
+        <servlet-class>cloud.piranha.webapp.serveradmin.UndeployServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>UndeployServlet</servlet-name>
+        <url-pattern>/undeploy</url-pattern>
+    </servlet-mapping>
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+</web-app>

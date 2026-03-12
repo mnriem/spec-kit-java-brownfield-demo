@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:h="http://java.sun.com/jsf/html">
+    <h:head>
+        <title>Hello Hazelcast</title>
+    </h:head>
+    <h:body>
+        Hello Hazelcast, your session id is: 
+        <h:outputText value="#{facesContext.externalContext.getSessionId(true)}"/>
+    </h:body>
+</html>

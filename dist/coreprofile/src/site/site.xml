@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<project>
+    <body>
+        <menu name="Overview">
+            <item name="Introduction" href="index.html"/>
+        </menu>
+        <menu name="Guides">
+            <item name="Create a REST service" href="create_a_rest_service.html"/>
+            <item name="Create a JSON REST service" href="create_a_json_rest_service.html"/>
+            <item name="Debugging a REST service with NetBeans" href="debugging_a_rest_service_with_netbeans.html"/>
+            <item name="Debugging a REST service with VSCode" href="debugging_a_rest_service_with_vscode.html"/>
+            <item name="Testing with JUnit 5 and Arquillian" href="testing_with_junit5_and_arquillian.html"/>
+            <item name="Using Project CRaC" href="using_project_crac.html"/>
+        </menu>
+    </body>
+</project>

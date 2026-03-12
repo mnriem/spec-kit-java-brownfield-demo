@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<project>
+    <body>
+        <menu name="Overview">
+            <item name="Introduction" href="index.html"/>
+            <item name="Maven Coordinates" href="dependency-info.html"/>
+        </menu>
+        <menu name="Guides">
+            <item name="Create a Piranha Embedded GraalVM application" href="create_a_piranha_embedded_graalvm_application.html"/>
+            <item name="Create a Hello World web application" href="create_a_hello_world_web_application.html"/>
+            <item name="Create an embedded JLink application" href="create_an_embedded_jlink_application.html"/>
+            <item name="Running Piranha Embedded with Spring Boot" href="running_piranha_embedded_with_spring_boot.html"/>
+        </menu>
+    </body>
+</project>

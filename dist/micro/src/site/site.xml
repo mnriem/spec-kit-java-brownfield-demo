@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<project>
+    <body>
+        <menu name="Overview">
+            <item name="Introduction" href="index.html"/>
+        </menu>
+        <menu name="Guides">
+            <item name="Create a Hello World web application" href="create_a_hello_world_web_application.html"/>
+        </menu>
+    </body>
+</project>

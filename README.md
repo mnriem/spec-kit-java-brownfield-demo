@@ -35,10 +35,10 @@ uv tool install specify-cli --from git+https://github.com/github/spec-kit.git
 ## Step 3 — Initialize the project
 
 ```bash
-specify init . --ai copilot
+specify init . --integration copilot --integration-options="--skills"
 ```
 
-This scaffolded the spec-kit structure and installed the Copilot custom agents.
+This scaffolded the spec-kit structure and installed the Copilot skills (slash commands).
 
 ## Step 4 — Open in VS Code
 
@@ -46,29 +46,30 @@ This scaffolded the spec-kit structure and installed the Copilot custom agents.
 code .
 ```
 
-## Step 5 — How to select a spec-kit agent
+## Step 5 — How to invoke a spec-kit command
 
-All spec-kit agents are available in the Copilot Chat **Agent** mode. Open Copilot Chat, click the **Agent** dropdown (top-left of the chat input), and select the agent you want to invoke.
+All spec-kit commands are installed as Copilot skills. Open Copilot Chat and type the slash command (for example `/speckit-constitution`) directly into the chat input to invoke it.
 
-The agents available are:
+The commands available are:
 
-| Agent | Purpose |
+| Command | Purpose |
 |---|---|
-| `speckit.constitution` | Define project-wide principles and governance |
-| `speckit.specify` | Generate a feature specification from a description |
-| `speckit.clarify` | Ask targeted questions to tighten an existing spec |
-| `speckit.plan` | Produce a technical design and implementation plan |
-| `speckit.analyze` | Check consistency across spec, plan, and tasks |
-| `speckit.tasks` | Generate a dependency-ordered task list |
-| `speckit.checklist` | Produce a custom quality checklist |
-| `speckit.implement` | Execute tasks from `tasks.md` |
-| `speckit.taskstoissues` | Convert tasks into GitHub Issues |
+| `/speckit-constitution` | Define project-wide principles and governance |
+| `/speckit-specify` | Generate a feature specification from a description |
+| `/speckit-clarify` | Ask targeted questions to tighten an existing spec |
+| `/speckit-plan` | Produce a technical design and implementation plan |
+| `/speckit-analyze` | Check consistency across spec, plan, and tasks |
+| `/speckit-tasks` | Generate a dependency-ordered task list |
+| `/speckit-checklist` | Produce a custom quality checklist |
+| `/speckit-implement` | Execute tasks from `tasks.md` |
+| `/speckit-converge` | Assess the codebase and append remaining work as tasks |
+| `/speckit-taskstoissues` | Convert tasks into GitHub Issues |
 
 ---
 
 ## Step 6 — Establish project principles
 
-The **`speckit.constitution`** agent was invoked with:
+The **`/speckit-constitution`** command was invoked with:
 
 ```
 As this is a pre-existing brownfield project I need you to analyze the
@@ -87,7 +88,7 @@ This created `.specify/memory/constitution.md`, which all subsequent agents resp
 
 ### Step 7 — Write the feature specification
 
-The **`speckit.specify`** agent was invoked with:
+The **`/speckit-specify`** command was invoked with:
 
 ```
 I want to be able to manage the applications hosted using the Piranha
@@ -99,7 +100,7 @@ possible to deploy and undeploy a web application.
 
 ### Step 8 — Create the implementation plan
 
-The **`speckit.plan`** agent was invoked with:
+The **`/speckit-plan`** command was invoked with:
 
 ```
 Store the web application module you will use to create the WAR project in
@@ -112,7 +113,7 @@ the module make the Piranha Server API a provided dependency.
 
 ### Step 9 — Clarify a naming concern
 
-After reviewing the plan, the proposed `ServerPiranha` class would be placed in the multi-module Piranha module, which violated existing naming conventions. The **`speckit.clarify`** agent was invoked to address this:
+After reviewing the plan, the proposed `ServerPiranha` class would be placed in the multi-module Piranha module, which violated existing naming conventions. The **`/speckit-clarify`** command was invoked to address this:
 
 ```
 Should we call it MultiPiranhaSingleton though?
@@ -126,7 +127,7 @@ OK capture the getInstance() in the plan
 
 ### Step 10 — Generate the task list
 
-The **`speckit.tasks`** agent was invoked with:
+The **`/speckit-tasks`** command was invoked with:
 
 ```
 Execute
@@ -134,7 +135,7 @@ Execute
 
 ### Step 11 — Implement
 
-The **`speckit.implement`** agent was invoked with:
+The **`/speckit-implement`** command was invoked with:
 
 ```
 Execute. Remember to test the admin console you WILL need to use Piranha
